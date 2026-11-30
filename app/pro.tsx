@@ -208,6 +208,9 @@ export default function ProScreen() {
         </View>
       )}
 
+      <AppText variant="caption" style={styles.legal}>
+        {t('pro.restoreHint', { store })}
+      </AppText>
       <View style={styles.links}>
         <Pressable accessibilityRole="button" onPress={() => void restore()} disabled={busy !== null}>
           <AppText variant="label" style={styles.link}>
