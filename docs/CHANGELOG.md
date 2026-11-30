@@ -10,6 +10,10 @@ El detalle de cada cambio está en `git log`.
 - **Comentarios de código en inglés:** todos los comentarios del código van en inglés.
   Los textos que ve el usuario van en `src/i18n/translations.ts` (es/en).
 
+## 2026-11-30
+
+- **Versión 1.19.3, restaurar en un teléfono nuevo:** la pantalla Pro dice, encima de "Restaurar compra", que en un teléfono nuevo hay que entrar con la misma cuenta de App Store o Google Play con la que se pagó y tocar Restaurar compra; Pro vuelve sin pagar de nuevo (`pro.restoreHint`). Si cambia de tienda (iPhone a Android o al revés) no se restaura solo: se da un Pro promocional en RevenueCat con su ID de soporte.
+
 ## 2026-11-25
 
 - **Versión 1.19.2, dictado en tablets:** en una Redmi Pad Pro 2 (HyperOS) el dictado se abría y se cerraba sin entender nada. El reconocedor predeterminado de algunas tablets responde "no-speech" apenas arranca; ahora, si eso pasa en los primeros 2,5 s sin nivel de micrófono, Rumi prueba la siguiente forma de escuchar, y en Android la última pide por nombre el reconocedor de Google (`com.google.android.googlequicksearchbox`).
