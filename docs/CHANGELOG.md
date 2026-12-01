@@ -10,6 +10,10 @@ El detalle de cada cambio está en `git log`.
 - **Comentarios de código en inglés:** todos los comentarios del código van en inglés.
   Los textos que ve el usuario van en `src/i18n/translations.ts` (es/en).
 
+## 2026-12-01
+
+- **Versión 1.19.4, dictado más paciente:** en Android el reconocedor de Google cortaba la toma en la primera pausa corta ("gasté… cincuenta mil" se quedaba en "gasté") y volvía a arrancar. En Android 13+ la toma ahora es continua (sin pitido): Rumi la termina 1,8 s después de oír un gasto completo (monto y descripción), 2,6 s después de la última palabra si aún no lo es, a los 7 s si nadie habla, o a los 14 s. En Android 12 o menos los silencios de corte suben a 2–2,5 s. En iPhone y Android, si el reconocedor se rinde porque la persona aún no hablaba (pero el micrófono sí oía), Rumi vuelve a escuchar en silencio, hasta 2 veces dentro de 7 s, en vez de saltar a otra forma de escuchar y marcar la primera como rota.
+
 ## 2026-11-30
 
 - **Versión 1.19.3, restaurar en un teléfono nuevo:** la pantalla Pro dice, encima de "Restaurar compra", que en un teléfono nuevo hay que entrar con la misma cuenta de App Store o Google Play con la que se pagó y tocar Restaurar compra; Pro vuelve sin pagar de nuevo (`pro.restoreHint`). Si cambia de tienda (iPhone a Android o al revés) no se restaura solo: se da un Pro promocional en RevenueCat con su ID de soporte.

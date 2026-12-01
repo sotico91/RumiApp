@@ -86,8 +86,9 @@ export async function pickLocale(
  * - If the phone refuses one of these (no offline language, no voice
  *   processing), useDictation falls back to the next way to listen.
  * - Android uses the voice recognition mic source, which applies the phone's
- *   own noise suppression; silence limits end the take soon after the person
- *   stops talking, so less room noise gets in.
+ *   own noise suppression. On Android 13+ the take is continuous: Google's
+ *   recognizer would otherwise end it at the first short pause (it ignores
+ *   the silence limits on most phones), so useDictation ends it itself.
  * - Noise suppression does not remove other voices (a TV, a radio). For
  *   those, useDictation drops the quiet words at the start and end of a take
  *   (a voice across the room comes in softer than one into the phone) and ends
@@ -98,14 +99,15 @@ export function listenOptions(
   onDevice: boolean,
   vocabulary: string[],
   voiceProcessing = true,
-  androidService?: string
+  androidService?: string,
+  continuous = false
 ): ExpoSpeechRecognitionOptions {
   return {
     ...(androidService ? { androidRecognitionServicePackage: androidService } : {}),
     lang,
     interimResults: true,
     maxAlternatives: 5,
-    continuous: false,
+    continuous,
     requiresOnDeviceRecognition: onDevice,
     addsPunctuation: false,
     contextualStrings: vocabulary,
@@ -115,8 +117,14 @@ export function listenOptions(
     androidIntentOptions: {
       EXTRA_LANGUAGE_MODEL: 'free_form',
       EXTRA_PREFER_OFFLINE: onDevice,
-      EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS: 1600,
-      EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS: 1300,
+      // A continuous take ends when useDictation says so; a single one waits
+      // through the pause between "gasté" and the amount.
+      ...(continuous
+        ? {}
+        : {
+            EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS: 2500,
+            EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS: 2000,
+          }),
       EXTRA_MASK_OFFENSIVE_WORDS: false,
     },
   };
