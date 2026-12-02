@@ -28,7 +28,7 @@ import {
   defaultSpendAccountId,
   paymentMethodForAccount,
 } from '@/src/utils/accounts';
-import { debtIdFromPayAccountId, openDebts } from '@/src/utils/debts';
+import { debtIdFromPayAccountId, openDebts, payAccountIdForDebt } from '@/src/utils/debts';
 import { movementNotifyCopy } from '@/src/utils/movementNotify';
 import { notifyExpenseRegistered } from '@/src/utils/notifications';
 import { tapFeedback } from '@/src/utils/selectFeedback';
@@ -142,7 +142,13 @@ export function QuickSpendForm({ onSaved, onOpenGuided, dictated, header }: Prop
     setNote(movement.note);
     setCategoryId(null);
     setCategoryQuery('');
-    if (movement.accountId) {
+    // Charged to a card by name: that card, nothing else to choose.
+    const card = movement.debtId
+      ? payAccounts.find((a) => a.id === payAccountIdForDebt(movement.debtId!))
+      : undefined;
+    if (card) {
+      setPickedAccountId(card.id);
+    } else if (movement.accountId) {
       const said = accounts.find((a) => a.id === movement.accountId);
       const match =
         payAccounts.find((a) => a.id === movement.accountId) ??

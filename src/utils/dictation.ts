@@ -21,7 +21,8 @@ export type DictatedMovement = {
   accountId?: string;
   /** move: where the money went. */
   toAccountId?: string;
-  /** debt: which one, when it was named or there is only one. */
+  /** debt: which one, when it was named or there is only one.
+   *  expense: the credit card it was charged to ("gasto a la tarjeta Rappi"). */
   debtId?: string;
   /** income: salario, freelance, bonos or reembolsos when the words say so. */
   categoryId?: string;
@@ -330,6 +331,14 @@ const EXPENSE_PHRASES = [
   'i spent', 'spent', 'i paid', 'paid', 'i bought', 'bought', 'i spend', 'spend',
 ];
 
+/** Spending words that never mean paying a debt: with them, "a la tarjeta" charges the card. */
+const CHARGE_PHRASES = [
+  'me gaste', 'gaste', 'gasto', 'compre', 'me compre', 'invite', 'cargue', 'le cargue',
+  'i spent', 'spent', 'i bought', 'bought', 'i spend', 'spend', 'i charged', 'charged',
+];
+/** Debt cues that, after a spending word, name the card charged instead. */
+const CHARGE_CUES = new Set(['a la tarjeta', 'al credito', 'to my card', 'toward my card']);
+
 /** Money between own accounts. */
 const MOVE_PHRASES = [
   'pase', 'movi', 'transferi', 'traspase', 'traslade', 'mande', 'envie',
@@ -558,11 +567,14 @@ const PAY_VERBS = new Set(['pague', 'pago', 'pagar', 'paid', 'pay']);
 function readDebt(
   tokens: Token[],
   taken: Set<number>,
-  debts: DictationDebt[]
+  debts: DictationDebt[],
+  charging = false
 ): { said: boolean; debtId?: string } {
-  const cue = [...DEBT_PHRASES]
+  const found = [...DEBT_PHRASES]
     .sort((a, b) => b.split(' ').length - a.split(' ').length)
     .find((p) => findPhrase(tokens, taken, p) >= 0);
+  // "gasté 50 mil a la tarjeta Rappi" charges the card; it doesn't pay it.
+  const cue = charging && found && CHARGE_CUES.has(found) ? undefined : found;
   let cuotaAt = debts.length ? findPhrase(tokens, taken, 'cuota') : -1;
 
   const named = debts
@@ -573,7 +585,10 @@ function readDebt(
   for (const n of named) {
     const at = findPhrase(tokens, taken, n.phrase);
     if (at < 0) continue;
-    const near = [tokens[at - 1]?.word, tokens[at - 2]?.word];
+    // "pagué la tarjeta de crédito Rappi": look past the card words too.
+    let back = at - 1;
+    while (back >= 0 && (CARD_WORDS.has(tokens[back].word) || ACCOUNT_ARTICLES.has(tokens[back].word))) back--;
+    const near = [tokens[at - 1]?.word, tokens[at - 2]?.word, tokens[back]?.word];
     if (near.includes('con') || near.includes('with')) continue;
     const paidIt = near.some((w) => w !== undefined && PAY_VERBS.has(w));
     if (!cue && cuotaAt < 0 && !paidIt) continue;
@@ -603,6 +618,51 @@ function readDebt(
     else if (debts.length === 1) debtId = debts[0].id;
   }
   return { said: true, debtId };
+}
+
+const CARD_WORDS = new Set(['tarjeta', 'de', 'credito', 'card', 'credit']);
+const CARD_KIND_PHRASES = ['tarjeta de credito', 'tarjeta credito', 'credit card'];
+
+/**
+ * The credit card a spend was charged to: by its name ("con la tarjeta Rappi",
+ * "a Rappi"), or "la tarjeta de crédito" when there is one card and no credit
+ * account to read it as. Takes those words so they don't name a pocket too.
+ */
+function readChargedCard(
+  tokens: Token[],
+  taken: Set<number>,
+  accounts: Account[],
+  debts: DictationDebt[]
+): string | undefined {
+  const cards = debts.filter((d) => d.card);
+  if (!cards.length) return undefined;
+  const named = cards
+    .flatMap((d) => d.names.map((n) => ({ id: d.id, phrase: normalize(n).split(/\s+/).join(' ') })))
+    .filter((n) => n.phrase)
+    .sort((a, b) => b.phrase.split(' ').length - a.phrase.split(' ').length);
+  for (const n of named) {
+    const at = findPhrase(tokens, taken, n.phrase);
+    if (at < 0) continue;
+    // Walk back over "con la tarjeta de crédito" before the name.
+    let start = at;
+    const free = (i: number) => i >= 0 && !taken.has(i);
+    while (free(start - 1) && (CARD_WORDS.has(tokens[start - 1].word) || ACCOUNT_ARTICLES.has(tokens[start - 1].word))) start--;
+    if (free(start - 1) && ACCOUNT_PREPS.has(tokens[start - 1].word)) start--;
+    take(taken, start, at + n.phrase.split(' ').length - start);
+    return n.id;
+  }
+  if (accounts.some((a) => a.type === 'credit')) return undefined;
+  for (const p of CARD_KIND_PHRASES) {
+    const at = findPhrase(tokens, taken, p);
+    if (at < 0) continue;
+    let start = at;
+    const free = (i: number) => i >= 0 && !taken.has(i);
+    while (free(start - 1) && ACCOUNT_ARTICLES.has(tokens[start - 1].word)) start--;
+    if (free(start - 1) && ACCOUNT_PREPS.has(tokens[start - 1].word)) start--;
+    take(taken, start, at + p.split(' ').length - start);
+    return cards[0].id;
+  }
+  return undefined;
 }
 
 // ---------------------------------------------------------------------------
@@ -671,8 +731,9 @@ export function parseDictation(text: string, options: DictationOptions = {}): Di
   } else if (takeAny(tokens, taken, MOVE_PHRASES)) {
     type = 'move';
   } else {
+    const charging = CHARGE_PHRASES.some((p) => findPhrase(tokens, taken, p) >= 0);
     const spent = takeAny(tokens, taken, EXPENSE_PHRASES);
-    const debt = readDebt(tokens, taken, debts);
+    const debt = readDebt(tokens, taken, debts, charging);
     if (debt.said) {
       type = 'debt';
       debtId = debt.debtId;
@@ -701,7 +762,9 @@ export function parseDictation(text: string, options: DictationOptions = {}): Di
     if (moveKind === 'invest') toAccountId ??= firstOf('investment');
     if (accountId === toAccountId) toAccountId = undefined;
   } else {
-    accountId = accountMentions(tokens, taken, accounts, PAY_PREPS)[0]?.accountId;
+    const card = type === 'expense' ? readChargedCard(tokens, taken, accounts, debts) : undefined;
+    if (card) debtId = card;
+    else accountId = accountMentions(tokens, taken, accounts, PAY_PREPS)[0]?.accountId;
   }
 
   const span = pickAmount(amountSpans(tokens, taken), currency);

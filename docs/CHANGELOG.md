@@ -12,6 +12,7 @@ El detalle de cada cambio está en `git log`.
 
 ## 2026-12-02
 
+- **Versión 1.19.6, gasto a una tarjeta de crédito:** dictar "gasto de 50 mil a la tarjeta de crédito Rappi" abría los pasos de Deuda (como si fuera un pago a la tarjeta) y pedía de dónde salía la plata. Ahora, con una palabra de gasto ("gasté", "gasto", "compré", "cargué"), "a la tarjeta" / "al crédito" significa cargarlo a la tarjeta: queda como gasto con esa tarjeta como origen. Las tarjetas se reconocen por su nombre ("con la tarjeta Rappi", "con Rappi"), y "la tarjeta de crédito" sin cuenta de crédito apunta a la tarjeta registrada, no al banco. "Pagué la tarjeta Rappi" o "aboné a la tarjeta" siguen siendo pagos de deuda.
 - **Versión 1.19.5, gorro y nieve en relieve:** inspirado en el ícono navideño de Mercado Libre, el gorro de Santa del ícono pasa de plano a "felpa": luz de arriba a la izquierda, pliegues suaves en la tela, borde y pompón hechos de mechones con pelitos, y una sombra de contacto sobre los billetes. Se ve con volumen sin ser 3D. Las bolitas del acebo tienen la misma luz. La nieve de la app (encabezados de las tabs y la animación de entrada) usa `SnowFlake`: cada copo es una bolita iluminada con sombra en vez de un punto plano, y en los encabezados se nota más. El monocromo de Android no cambia.
 
 ## 2026-12-01

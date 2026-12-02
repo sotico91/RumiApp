@@ -336,6 +336,43 @@ describe('parseDictation: paying a debt', () => {
   });
 });
 
+describe('parseDictation: a spend charged to a credit card', () => {
+  const rappi = [
+    { id: 'debt-rappi', names: ['Rappi'], card: true },
+    { id: 'debt-visa', names: ['Visa'], card: true },
+  ];
+  const noCreditAccount = accounts.filter((a) => a.type !== 'credit');
+  const charge = (text: string, list = rappi) =>
+    parseDictation(text, { accounts: noCreditAccount, debts: list, now });
+
+  it.each([
+    ['gasto de 50 mil a la tarjeta de crédito Rappi en ropa'],
+    ['gasté 50 mil a la tarjeta Rappi en ropa'],
+    ['gasté 50 mil con la tarjeta Rappi en ropa'],
+    ['compré ropa por 50 mil con Rappi'],
+    ['cargué 50 mil a la tarjeta Rappi'],
+  ])('%s → spend on that card, not a debt payment', (text) => {
+    const r = charge(text);
+    expect(r.type).toBe('expense');
+    expect(r.debtId).toBe('debt-rappi');
+    expect(r.accountId).toBeUndefined();
+    expect(r.amount).toBe(50000);
+    expect(r.note.toLowerCase()).not.toContain('rappi');
+  });
+
+  it('reads "la tarjeta de crédito" as the only card when no credit account exists', () => {
+    const r = charge('gasté 20 mil con la tarjeta de crédito', [rappi[0]]);
+    expect(r.type).toBe('expense');
+    expect(r.debtId).toBe('debt-rappi');
+    expect(r.accountId).toBeUndefined();
+  });
+
+  it('still pays the card when that is what was said', () => {
+    expect(charge('pagué la tarjeta Rappi 300 mil')).toMatchObject({ type: 'debt', debtId: 'debt-rappi' });
+    expect(charge('aboné 300 mil a la tarjeta Rappi')).toMatchObject({ type: 'debt', debtId: 'debt-rappi' });
+  });
+});
+
 describe('nearSpan / nearAlternatives (TV or radio in the room)', () => {
   const { nearSpan, nearAlternatives } = require('@/src/utils/dictation') as typeof import('@/src/utils/dictation');
 
