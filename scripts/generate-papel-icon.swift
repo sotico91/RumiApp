@@ -185,49 +185,236 @@ let hatShade = rgb(0xA81D2C)
 let holly = rgb(0x2E7D4F)
 let hollyDark = rgb(0x1F5E3A)
 
+/// Linear gradient clipped to `path`, from `a` at `from` to `b` at `to`.
+func fillGradient(_ ctx: CGContext, _ path: CGPath, _ a: CGColor, _ b: CGColor, from: CGPoint, to: CGPoint) {
+  ctx.saveGState()
+  ctx.addPath(path)
+  ctx.clip()
+  let g = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB), colors: [a, b] as CFArray, locations: [0, 1])!
+  ctx.drawLinearGradient(g, start: from, end: to, options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+  ctx.restoreGState()
+}
+
+/// Radial gradient clipped to `path`: `a` at `center`, `b` at `radius`.
+func fillRadial(_ ctx: CGContext, _ path: CGPath, _ a: CGColor, _ b: CGColor, center: CGPoint, radius: CGFloat) {
+  ctx.saveGState()
+  ctx.addPath(path)
+  ctx.clip()
+  let g = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB), colors: [a, b] as CFArray, locations: [0, 1])!
+  ctx.drawRadialGradient(g, startCenter: center, startRadius: 0, endCenter: center, endRadius: radius, options: [.drawsAfterEndLocation])
+  ctx.restoreGState()
+}
+
+/// Soft drop shadow in the current user space: blur and offset are given in
+/// mark units and converted to device pixels, so every icon size matches.
+func setSoftShadow(_ ctx: CGContext, dx: CGFloat, dy: CGFloat, blur: CGFloat, _ color: CGColor) {
+  let m = ctx.ctm
+  let k = sqrt(m.a * m.a + m.b * m.b)
+  // Offset goes through the CTM (rotation included) into base space.
+  let o = CGPoint(x: dx, y: dy).applying(CGAffineTransform(a: m.a, b: m.b, c: m.c, d: m.d, tx: 0, ty: 0))
+  ctx.setShadow(offset: CGSize(width: o.x, height: o.y), blur: blur * k, color: color)
+}
+
 /// Santa hat sitting on the seal, upright around the seal centre. The tip
-/// flops over to the right and its pompom hangs past the seal.
+/// flops over to the right and its pompom hangs past the seal. In color it is
+/// shaded like a soft sticker: light from the top-left, a core shadow down the
+/// right side and a contact shadow on the bills, so it reads raised while
+/// staying flat (no perspective).
 func drawHat(_ ctx: CGContext, silhouette: Bool) {
   let white = rgb(0xFFFFFF)
   let clear = rgb(0xFFFFFF)
   ctx.saveGState()
   ctx.rotate(by: -12 * .pi / 180)
-  // Cone.
   let cone = CGMutablePath()
   cone.move(to: CGPoint(x: -7.4, y: -5.6))
   cone.addCurve(to: CGPoint(x: 2.2, y: -18.6), control1: CGPoint(x: -6.6, y: -12.4), control2: CGPoint(x: -2.6, y: -18.2))
   cone.addCurve(to: CGPoint(x: 10.6, y: -11.4), control1: CGPoint(x: 6.4, y: -19.0), control2: CGPoint(x: 9.6, y: -15.2))
   cone.addCurve(to: CGPoint(x: 7.2, y: -5.6), control1: CGPoint(x: 9.0, y: -12.6), control2: CGPoint(x: 7.0, y: -9.0))
   cone.closeSubpath()
-  ctx.addPath(cone)
-  ctx.setFillColor(silhouette ? white : hatRed)
-  ctx.fillPath()
-  if !silhouette {
-    // Fold shadow so the tip reads as flopping over.
-    let fold = CGMutablePath()
-    fold.move(to: CGPoint(x: 2.2, y: -18.6))
-    fold.addCurve(to: CGPoint(x: 10.6, y: -11.4), control1: CGPoint(x: 6.4, y: -19.0), control2: CGPoint(x: 9.6, y: -15.2))
-    fold.addCurve(to: CGPoint(x: 3.4, y: -15.4), control1: CGPoint(x: 8.2, y: -14.2), control2: CGPoint(x: 5.6, y: -15.6))
-    fold.closeSubpath()
-    ctx.addPath(fold)
-    ctx.setFillColor(hatShade)
-    ctx.fillPath()
-  }
-  // Fur brim.
+  let fold = CGMutablePath()
+  fold.move(to: CGPoint(x: 2.2, y: -18.6))
+  fold.addCurve(to: CGPoint(x: 10.6, y: -11.4), control1: CGPoint(x: 6.4, y: -19.0), control2: CGPoint(x: 9.6, y: -15.2))
+  fold.addCurve(to: CGPoint(x: 3.4, y: -15.4), control1: CGPoint(x: 8.2, y: -14.2), control2: CGPoint(x: 5.6, y: -15.6))
+  fold.closeSubpath()
   let brim = CGRect(x: -8.6, y: -7.8, width: 17.2, height: 4.0)
+  let brimPath = CGPath(roundedRect: brim, cornerWidth: 2.0, cornerHeight: 2.0, transform: nil)
+  let pom = CGRect(x: 10.6 - 2.3, y: -11.4 - 2.3, width: 4.6, height: 4.6)
+
   if silhouette {
+    ctx.addPath(cone)
+    ctx.setFillColor(white)
+    ctx.fillPath()
     ctx.setBlendMode(.clear)
     ctx.addPath(CGPath(roundedRect: brim.insetBy(dx: -0.7, dy: -0.7), cornerWidth: 2.6, cornerHeight: 2.6, transform: nil))
     ctx.setFillColor(clear)
     ctx.fillPath()
     ctx.setBlendMode(.normal)
+    ctx.addPath(brimPath)
+    ctx.fillPath()
+    ctx.fillEllipse(in: pom)
+    ctx.restoreGState()
+    return
   }
-  ctx.addPath(CGPath(roundedRect: brim, cornerWidth: 2.0, cornerHeight: 2.0, transform: nil))
-  ctx.setFillColor(white)
+
+  // Contact shadow: the whole hat, blurred, falling down-right onto the bills.
+  ctx.saveGState()
+  setSoftShadow(ctx, dx: 0.9, dy: 1.3, blur: 1.6, rgb(0x2A1410, 0.32))
+  ctx.beginTransparencyLayer(auxiliaryInfo: nil)
+  ctx.setFillColor(hatRed)
+  ctx.addPath(cone); ctx.fillPath()
+  ctx.addPath(brimPath); ctx.fillPath()
+  ctx.fillEllipse(in: pom)
+  ctx.endTransparencyLayer()
+  ctx.restoreGState()
+
+  // Cone: lit top-left, darker toward the right edge.
+  fillGradient(ctx, cone, rgb(0xEE4253), rgb(0xB81F30), from: CGPoint(x: -6, y: -15), to: CGPoint(x: 8, y: -6))
+  // Core shadow hugging the right side of the cone.
+  ctx.saveGState()
+  ctx.addPath(cone); ctx.clip()
+  let core = CGMutablePath()
+  core.move(to: CGPoint(x: 3.0, y: -5.0))
+  core.addCurve(to: CGPoint(x: 6.0, y: -15.4), control1: CGPoint(x: 4.6, y: -9.0), control2: CGPoint(x: 4.6, y: -13.0))
+  core.addLine(to: CGPoint(x: 12, y: -12)); core.addLine(to: CGPoint(x: 12, y: -5)); core.closeSubpath()
+  ctx.addPath(core)
+  ctx.setFillColor(rgb(0x8E1422, 0.2))
   ctx.fillPath()
-  // Pompom.
-  ctx.setFillColor(white)
-  ctx.fillEllipse(in: CGRect(x: 10.6 - 2.3, y: -11.4 - 2.3, width: 4.6, height: 4.6))
+  // Highlight: a soft sheen along the lit left edge.
+  let sheen = CGMutablePath()
+  sheen.move(to: CGPoint(x: -5.6, y: -7.4))
+  sheen.addCurve(to: CGPoint(x: 0.6, y: -16.6), control1: CGPoint(x: -5.0, y: -12.0), control2: CGPoint(x: -2.4, y: -15.6))
+  sheen.addCurve(to: CGPoint(x: -3.4, y: -7.4), control1: CGPoint(x: -2.0, y: -14.4), control2: CGPoint(x: -3.6, y: -11.0))
+  sheen.closeSubpath()
+  ctx.addPath(sheen)
+  ctx.setFillColor(rgb(0xFFFFFF, 0.08))
+  ctx.fillPath()
+  ctx.restoreGState()
+  // Fabric folds: soft creases running down the cone, each a dark groove
+  // with a lit ridge beside it, the way plush fabric bunches.
+  ctx.saveGState()
+  ctx.addPath(cone); ctx.clip()
+  ctx.setLineCap(.round)
+  let creases: [(CGPoint, CGPoint, CGPoint)] = [
+    (CGPoint(x: -2.4, y: -6.0), CGPoint(x: 0.4, y: -16.0), CGPoint(x: -2.8, y: -11.6)),
+    (CGPoint(x: 3.6, y: -6.0), CGPoint(x: 6.2, y: -13.4), CGPoint(x: 3.6, y: -10.4)),
+  ]
+  for (from, to, ctrl) in creases {
+    for (dx, color, width) in [(CGFloat(0.8), rgb(0xFF8A98, 0.1), CGFloat(1.2)), (0, rgb(0x6E0E1A, 0.16), 1.4)] {
+      ctx.saveGState()
+      setSoftShadow(ctx, dx: 0, dy: 0, blur: 2.4, color)
+      ctx.move(to: CGPoint(x: from.x - dx, y: from.y))
+      ctx.addQuadCurve(to: CGPoint(x: to.x - dx, y: to.y), control: CGPoint(x: ctrl.x - dx, y: ctrl.y))
+      ctx.setStrokeColor(color)
+      ctx.setLineWidth(width)
+      ctx.strokePath()
+      ctx.restoreGState()
+    }
+  }
+  ctx.restoreGState()
+  // Fold where the tip flops over: deepest shade, a touch lighter at its edge.
+  fillGradient(ctx, fold, rgb(0x7E1220), rgb(0xA81D2C), from: CGPoint(x: 4, y: -15.6), to: CGPoint(x: 6, y: -18.8))
+
+  // Fur brim: plush made of overlapping tufts, each a small ball lit from the
+  // top-left. The lower row is shaded first, the top row sits over it, and
+  // the bumpy outline reads as felt instead of a flat bar.
+  let tufts = furTufts(in: brim)
+  drawTufts(ctx, tufts, shadow: true)
+
+  // Pompom: a ball of tufts, darker ones behind, brighter ones in front.
+  var rng = Lcg(seed: 7)
+  var pomTufts: [(CGPoint, CGFloat)] = []
+  for i in 0..<16 {
+    let ang = CGFloat(i) * 2.399 // golden angle spreads them evenly
+    let d = 1.9 * sqrt(CGFloat(i) / 16)
+    let c = CGPoint(x: pom.midX + cos(ang) * d + rng.next(-0.15, 0.15), y: pom.midY + sin(ang) * d + rng.next(-0.15, 0.15))
+    pomTufts.append((c, rng.next(0.85, 1.15)))
+  }
+  // Outermost first, so the centre sits on top and the ball reads round.
+  pomTufts.sort { hypot($0.0.x - pom.midX, $0.0.y - pom.midY) > hypot($1.0.x - pom.midX, $1.0.y - pom.midY) }
+  drawTufts(ctx, pomTufts, shadow: true)
+  ctx.restoreGState()
+}
+
+/// Small deterministic random source so every render is identical.
+struct Lcg {
+  var state: UInt64
+  init(seed: UInt64) { state = seed &* 6364136223846793005 &+ 1442695040888963407 }
+  mutating func next(_ lo: CGFloat, _ hi: CGFloat) -> CGFloat {
+    state = state &* 6364136223846793005 &+ 1442695040888963407
+    let u = CGFloat((state >> 33) & 0xFFFFFF) / CGFloat(0xFFFFFF)
+    return lo + (hi - lo) * u
+  }
+}
+
+/// Tufts filling a rounded bar: three staggered rows, bottom row first.
+func furTufts(in rect: CGRect) -> [(CGPoint, CGFloat)] {
+  var rng = Lcg(seed: 3)
+  var out: [(CGPoint, CGFloat)] = []
+  let rows: [(CGFloat, CGFloat)] = [(rect.maxY - 1.0, 0.0), (rect.midY, 0.55), (rect.minY + 1.0, 0.25)]
+  for (y, shift) in rows {
+    var x = rect.minX + 1.1 + shift
+    while x <= rect.maxX - 1.0 {
+      // Narrow the bar toward its rounded ends.
+      let edge = min(x - rect.minX, rect.maxX - x)
+      let r = min(rng.next(1.1, 1.4), 0.7 + edge * 0.6)
+      out.append((CGPoint(x: x + rng.next(-0.2, 0.2), y: y + rng.next(-0.25, 0.25)), r))
+      x += rng.next(0.8, 1.05)
+    }
+  }
+  return out
+}
+
+/// Paints a fluffy shape: the tufts merge into one outline with a bumpy edge,
+/// shaded as one volume (light top-left, warm grey underneath), then combed
+/// with fine short hairs so it reads as plush rather than beads.
+func drawTufts(_ ctx: CGContext, _ tufts: [(CGPoint, CGFloat)], shadow: Bool) {
+  let shape = CGMutablePath()
+  var minX = CGFloat.greatestFiniteMagnitude, minY = minX, maxX = -minX, maxY = -minX
+  for (c, r) in tufts {
+    shape.addEllipse(in: CGRect(x: c.x - r, y: c.y - r, width: r * 2, height: r * 2))
+    minX = min(minX, c.x - r); minY = min(minY, c.y - r); maxX = max(maxX, c.x + r); maxY = max(maxY, c.y + r)
+  }
+  let box = CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
+  if shadow {
+    ctx.saveGState()
+    setSoftShadow(ctx, dx: 0.25, dy: 0.8, blur: 1.1, rgb(0x5A0A14, 0.36))
+    ctx.addPath(shape)
+    ctx.setFillColor(rgb(0xFFFFFF))
+    ctx.fillPath(using: .winding)
+    ctx.restoreGState()
+  }
+  ctx.saveGState()
+  ctx.addPath(shape); ctx.clip(using: .winding)
+  let g = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB),
+    colors: [rgb(0xFFFFFF), rgb(0xF6F1ED), rgb(0xD9CEC5)] as CFArray, locations: [0, 0.45, 1])!
+  let r = max(box.width, box.height) * 0.75
+  ctx.drawRadialGradient(g, startCenter: CGPoint(x: box.minX + box.width * 0.3, y: box.minY + box.height * 0.25), startRadius: 0,
+    endCenter: CGPoint(x: box.minX + box.width * 0.3, y: box.minY + box.height * 0.25), endRadius: r, options: [.drawsAfterEndLocation])
+  // Soft groove between tufts: each tuft's lower edge shaded faintly.
+  for (c, tr) in tufts {
+    ctx.saveGState()
+    ctx.addEllipse(in: CGRect(x: c.x - tr, y: c.y - tr, width: tr * 2, height: tr * 2))
+    ctx.clip()
+    let gg = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB),
+      colors: [rgb(0xFFFFFF, 0.55), rgb(0xFFFFFF, 0), rgb(0xB9AAA0, 0.22)] as CFArray, locations: [0, 0.55, 1])!
+    ctx.drawRadialGradient(gg, startCenter: CGPoint(x: c.x - tr * 0.3, y: c.y - tr * 0.35), startRadius: 0,
+      endCenter: CGPoint(x: c.x - tr * 0.3, y: c.y - tr * 0.35), endRadius: tr * 1.4, options: [])
+    ctx.restoreGState()
+  }
+  // Combed hairs: many tiny short strokes, grey ones and white ones.
+  var rng = Lcg(seed: 11)
+  ctx.setLineCap(.round)
+  let count = Int(box.width * box.height * 9)
+  for i in 0..<count {
+    let x = rng.next(box.minX, box.maxX), y = rng.next(box.minY, box.maxY)
+    let a = rng.next(-2.4, -0.6) // hairs lean up and out
+    let len = rng.next(0.18, 0.38)
+    ctx.move(to: CGPoint(x: x, y: y))
+    ctx.addLine(to: CGPoint(x: x + cos(a) * len, y: y + sin(a) * len))
+    ctx.setStrokeColor(i % 3 == 0 ? rgb(0xB5A79D, 0.2) : rgb(0xFFFFFF, 0.4))
+    ctx.setLineWidth(0.07)
+    ctx.strokePath()
+  }
   ctx.restoreGState()
 }
 
@@ -256,8 +443,14 @@ func drawHolly(_ ctx: CGContext, silhouette: Bool) {
   leaf(-160)
   leaf(-110)
   for (x, y) in [(-0.4, 1.4), (1.9, 0.3), (1.4, 2.8)] as [(CGFloat, CGFloat)] {
-    ctx.setFillColor(silhouette ? white : hatRed)
-    ctx.fillEllipse(in: CGRect(x: x - 1.4, y: y - 1.4, width: 2.8, height: 2.8))
+    let berry = CGRect(x: x - 1.4, y: y - 1.4, width: 2.8, height: 2.8)
+    if silhouette {
+      ctx.setFillColor(white)
+      ctx.fillEllipse(in: berry)
+    } else {
+      // Same light as the hat: berries read as small lit balls.
+      fillRadial(ctx, CGPath(ellipseIn: berry, transform: nil), rgb(0xF0505F), rgb(0xA81D2C), center: CGPoint(x: x + 0.5, y: y + 0.5), radius: 2.0)
+    }
   }
 }
 

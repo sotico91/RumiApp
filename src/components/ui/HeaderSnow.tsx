@@ -1,5 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
+import { SnowFlake } from '@/src/components/ui/SnowFlake';
 import { isChristmasSeason } from '@/src/utils/season';
 
 /** Fixed flakes (left %, top %, size px) so every header looks the same. */
@@ -10,7 +11,7 @@ const FLAKES: [number, number, number][] = [
 ];
 
 /**
- * Soft snow dots behind a petrol header, only in the Christmas season.
+ * Soft raised snowflakes behind a petrol header, only in the Christmas season.
  * Purely decorative: no touches, hidden from screen readers.
  */
 export function HeaderSnow() {
@@ -22,19 +23,11 @@ export function HeaderSnow() {
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants">
       {FLAKES.map(([left, top, size], i) => (
-        <View
+        <SnowFlake
           key={i}
-          style={[
-            styles.flake,
-            {
-              left: `${left}%`,
-              top: `${top}%`,
-              width: size + 2,
-              height: size + 2,
-              borderRadius: (size + 2) / 2,
-              opacity: size >= 4 ? 0.38 : 0.26,
-            },
-          ]}
+          size={size + 3}
+          // Lit flakes stand out on petrol; the small ones stay quieter behind.
+          style={[styles.flake, { left: `${left}%`, top: `${top}%`, opacity: size >= 4 ? 0.75 : 0.5 }]}
         />
       ))}
     </View>
@@ -44,6 +37,5 @@ export function HeaderSnow() {
 const styles = StyleSheet.create({
   flake: {
     position: 'absolute',
-    backgroundColor: '#FFFFFF',
   },
 });

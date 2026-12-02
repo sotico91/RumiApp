@@ -9,6 +9,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
+import { SnowFlake } from '@/src/components/ui/SnowFlake';
 import { isChristmasSeason } from '@/src/utils/season';
 
 /** Fixed flakes (left %, size px, fall ms, start offset) so every launch matches. */
@@ -49,13 +50,9 @@ function Flake({ left, size, duration, delay, height }: {
     ],
   }));
   return (
-    <Animated.View
-      style={[
-        styles.flake,
-        { left: `${left}%`, width: size * 1.4, height: size * 1.4, borderRadius: (size * 1.4) / 2 },
-        style,
-      ]}
-    />
+    <Animated.View style={[styles.flake, { left: `${left}%` }, style]}>
+      <SnowFlake size={size * 1.4} />
+    </Animated.View>
   );
 }
 
@@ -83,9 +80,5 @@ const styles = StyleSheet.create({
   flake: {
     position: 'absolute',
     top: 0,
-    backgroundColor: '#FFFFFF',
-    // White on cream needs a faint edge to read.
-    borderWidth: 1,
-    borderColor: 'rgba(29,58,76,0.10)',
   },
 });

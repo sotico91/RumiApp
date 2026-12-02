@@ -10,6 +10,10 @@ El detalle de cada cambio está en `git log`.
 - **Comentarios de código en inglés:** todos los comentarios del código van en inglés.
   Los textos que ve el usuario van en `src/i18n/translations.ts` (es/en).
 
+## 2026-12-02
+
+- **Versión 1.19.5, gorro y nieve en relieve:** inspirado en el ícono navideño de Mercado Libre, el gorro de Santa del ícono pasa de plano a "felpa": luz de arriba a la izquierda, pliegues suaves en la tela, borde y pompón hechos de mechones con pelitos, y una sombra de contacto sobre los billetes. Se ve con volumen sin ser 3D. Las bolitas del acebo tienen la misma luz. La nieve de la app (encabezados de las tabs y la animación de entrada) usa `SnowFlake`: cada copo es una bolita iluminada con sombra en vez de un punto plano, y en los encabezados se nota más. El monocromo de Android no cambia.
+
 ## 2026-12-01
 
 - **Versión 1.19.4, dictado más paciente:** en Android el reconocedor de Google cortaba la toma en la primera pausa corta ("gasté… cincuenta mil" se quedaba en "gasté") y volvía a arrancar. En Android 13+ la toma ahora es continua (sin pitido): Rumi la termina 1,8 s después de oír un gasto completo (monto y descripción), 2,6 s después de la última palabra si aún no lo es, a los 7 s si nadie habla, o a los 14 s. En Android 12 o menos los silencios de corte suben a 2–2,5 s. En iPhone y Android, si el reconocedor se rinde porque la persona aún no hablaba (pero el micrófono sí oía), Rumi vuelve a escuchar en silencio, hasta 2 veces dentro de 7 s, en vez de saltar a otra forma de escuchar y marcar la primera como rota.
