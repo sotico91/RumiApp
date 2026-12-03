@@ -111,7 +111,7 @@ export function Truth({ a, b }: { a: string; b: string }) {
   );
 }
 
-function AppClip({ title, sub, src, from, rate = 1 }: { title: string; sub: string; src: string; from: number; rate?: number }) {
+export function AppClip({ title, sub, src, from, rate = 1 }: { title: string; sub: string; src: string; from: number; rate?: number }) {
   return (
     <Phone title={title} sub={sub}>
       <OffthreadVideo src={staticFile(`clips/preview-en/${src}.mp4`)} muted startFrom={f(from)} playbackRate={rate} style={fill} />

@@ -2,7 +2,7 @@
 // src/need-es-voice.json with each file's length and, for the `drip` line, when each sentence
 // (one item each) starts, from edge-tts sentence boundaries.
 // Run: EDGE_TTS=/path/to/edge-tts node --experimental-strip-types voice/need-es.ts [id…]
-// then:  node --experimental-strip-types voice/mouths.ts plata hormiga money-en small-en card-en bills-en january-en goal-en tarjeta-es recibo-es enero-es meta-es
+// then:  node --experimental-strip-types voice/mouths.ts plata hormiga money-en small-en card-en bills-en january-en goal-en bf-en tarjeta-es recibo-es enero-es meta-es transfer-en voice-en sheet-en home-en family-en tierra-es mama-es
 // edge-tts is a draft voice; for paid ads re-voice with Azure Speech (same voice name).
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -35,13 +35,13 @@ const cueStarts = (srt: string) =>
 const out: Record<string, { seconds: number[]; dripAt: number[] }> = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : {};
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(NEED_ES);
 for (const id of ids) {
-  const { lines, drip } = NEED_ES[id];
+  const { lines, drip, voice = VOICE } = NEED_ES[id];
   mkdirSync(`public/voice/${id}`, { recursive: true });
   out[id] = { seconds: [], dripAt: [] };
   for (const [i, line] of lines.entries()) {
     const file = `public/voice/${id}/${i + 1}.mp3`;
     const srt = join(tmpdir(), `rumi-${id}-${i + 1}.srt`);
-    execFileSync(tts, ['--voice', VOICE, `--rate=${RATE}`, '--text', line, '--write-media', file, '--write-subtitles', srt]);
+    execFileSync(tts, ['--voice', voice, `--rate=${RATE}`, '--text', line, '--write-media', file, '--write-subtitles', srt]);
     out[id].seconds.push(seconds(file));
     if (i === drip) out[id].dripAt = cueStarts(readFileSync(srt, 'utf8'));
     console.log(`${id} ${out[id].seconds[i].toFixed(2)}s  ${line}`);

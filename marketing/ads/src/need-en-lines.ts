@@ -97,4 +97,89 @@ export const NEED_EN: Record<string, { lines: string[]; drip?: number; voice?: s
       'Rumi. On the App Store and Google Play. No bank link.',
     ],
   },
+  // "Where is my money, actually?": checking, savings, Venmo, cash; a $100 move to savings that
+  // other apps count as spending. Rumi: moving isn't spending; ask.payFromUsual answers which pays.
+  'transfer-en': {
+    voice: 'en-US-BrianNeural',
+    drip: 1,
+    lines: [
+      'You have money. But where is it, exactly?',
+      'Checking. Savings. Venmo. Cash in your wallet.',
+      'You move a hundred dollars to savings, and your budget counts it as spending.',
+      'Now the numbers are wrong, and you stop trusting them.',
+      'Moving money isn’t spending. Your app should know that.',
+      'I know the difference!',
+      'Move money between accounts in one tap. It’s not a spend, and it’s not income.',
+      'Your total stays the same. You just see where every dollar is.',
+      'Ask me which account can pay a bill, and I’ll tell you.',
+      'Rumi. On the App Store and Google Play. No bank link.',
+    ],
+  },
+  // "Gave up on your budget app?": typing every spend kills the habit by day four.
+  // Rumi: dictate it (voice.example / voice.heard), it fills amount, category, account and date.
+  'voice-en': {
+    voice: 'en-US-BrianNeural',
+    drip: 1,
+    lines: [
+      'You downloaded a budget app. You used it for three days.',
+      'Type the amount. Pick a category. Choose the account. Every. Single. Time.',
+      'By day four, you stop. And a budget with missing spends is useless.',
+      'Budgeting doesn’t fail. Logging does.',
+      'Just tell me!',
+      'Tap the mic and say it. Twenty dollars on lunch, cash.',
+      'I fill in the amount, the category, the account and the date. You just check it.',
+      'Got paid? Moved money? Say that too.',
+      'Rumi. On the App Store and Google Play. No bank link.',
+    ],
+  },
+  // "Still budgeting in a spreadsheet?": an hour every Sunday = 52 hours a year.
+  // Rumi: log on the phone, monthly totals by category, Export to Excel (Pro, excel.rowHintPro).
+  'sheet-en': {
+    voice: 'en-US-BrianNeural',
+    drip: 1,
+    lines: [
+      'Still tracking your money in a spreadsheet?',
+      'Find the receipt. Find the row. Fix the formula. Fix it again.',
+      'An hour every Sunday. That’s fifty-two hours a year, just typing.',
+      'You don’t need a spreadsheet. You need the numbers.',
+      'I’ll make the spreadsheet!',
+      'Log a spend on your phone, in seconds.',
+      'I add up every month for you, by category.',
+      'And when you want the file, export it to Excel. A summary sheet, and one sheet per month.',
+      'Rumi. On the App Store and Google Play. No bank link.',
+    ],
+  },
+  // "Can I afford to fly home for Christmas?": flight $450 + gifts $200 + dinner $80 = $730;
+  // $900 free this month (bills already out) → $170 left (search.answerAffordRoom). Rent on the 1st.
+  'home-en': {
+    voice: 'en-US-BrianNeural',
+    drip: 1,
+    lines: [
+      'Can I afford to fly home for Christmas?',
+      'The flight. Gifts for everyone. Christmas dinner.',
+      'Seven hundred thirty dollars. And rent is due on the first.',
+      'Going home should feel good. Not like a gamble.',
+      'Ask me!',
+      'I check the bills you still have to pay this month. After the trip, you’d still have one hundred seventy dollars.',
+      'Then give the trip a limit, and I’ll tell you how it’s going.',
+      'Rumi. On the App Store and Google Play. No bank link.',
+    ],
+  },
+  // "Sending money home?": rent, phone, groceries and $300 for family; $520 free → $220 left
+  // (search.answerAffordRoom); a monthly reminder with the usual amount (reminder.pushBodyAmount).
+  'family-en': {
+    voice: 'en-US-BrianNeural',
+    drip: 1,
+    lines: [
+      'You send money home every month. And every month, you’re not sure you can.',
+      'Rent. The phone. Groceries. And three hundred dollars for your family.',
+      'You send it first, and hope the rest is enough.',
+      'Helping your family is a promise. It needs a plan.',
+      'Let’s plan it!',
+      'Ask me before you send it. I count the bills still to come, and tell you what’s left.',
+      'Every month, I remind you, with the usual amount.',
+      'So you take care of them, and of you.',
+      'Rumi. On the App Store and Google Play. No bank link.',
+    ],
+  },
 };

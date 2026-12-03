@@ -7,6 +7,7 @@ import { Mascot, mascotFrames } from './Mascot';
 import { MoneyEnVideo, moneyEnFrames } from './MoneyEnVideo';
 import { BillsEn, billsEnFrames, BlackFridayEn, blackFridayEnFrames, CardEn, cardEnFrames, GoalEn, goalEnFrames, JanuaryEn, januaryEnFrames, SmallSpendsEn, smallSpendsEnFrames } from './NeedEn';
 import { EneroEs, eneroEsFrames, MetaEs, metaEsFrames, ReciboEs, reciboEsFrames, TarjetaEs, tarjetaEsFrames } from './NeedEs';
+import { FamilyEn, familyEnFrames, HomeEn, homeEnFrames, MamaEs, mamaEsFrames, SheetEn, sheetEnFrames, TierraEs, tierraEsFrames, TransferEn, transferEnFrames, VoiceEn, voiceEnFrames } from './NeedMore';
 import { mascotVideos } from './mascot-scenes';
 import { FacebookCover, SocialAvatar, YoutubeBanner, YoutubeBannerEn } from './SocialKit';
 import { FeatureGraphic, featureGraphics, StoreShot, storeShots } from './StoreShot';
@@ -77,6 +78,13 @@ export function RemotionRoot() {
       <Composition id="rumi-recibo-es" component={ReciboEs} width={1080} height={1920} fps={FPS} durationInFrames={reciboEsFrames} />
       <Composition id="rumi-enero-es" component={EneroEs} width={1080} height={1920} fps={FPS} durationInFrames={eneroEsFrames} />
       <Composition id="rumi-meta-es" component={MetaEs} width={1080} height={1920} fps={FPS} durationInFrames={metaEsFrames} />
+      <Composition id="rumi-transfer-en" component={TransferEn} width={1080} height={1920} fps={FPS} durationInFrames={transferEnFrames} />
+      <Composition id="rumi-voice-en" component={VoiceEn} width={1080} height={1920} fps={FPS} durationInFrames={voiceEnFrames} />
+      <Composition id="rumi-sheet-en" component={SheetEn} width={1080} height={1920} fps={FPS} durationInFrames={sheetEnFrames} />
+      <Composition id="rumi-home-en" component={HomeEn} width={1080} height={1920} fps={FPS} durationInFrames={homeEnFrames} />
+      <Composition id="rumi-family-en" component={FamilyEn} width={1080} height={1920} fps={FPS} durationInFrames={familyEnFrames} />
+      <Composition id="rumi-tierra-es" component={TierraEs} width={1080} height={1920} fps={FPS} durationInFrames={tierraEsFrames} />
+      <Composition id="rumi-mama-es" component={MamaEs} width={1080} height={1920} fps={FPS} durationInFrames={mamaEsFrames} />
       <Composition id="rumi-prima-promo-es" component={Prima} width={1920} height={1080} fps={FPS} durationInFrames={primaFrames} />
       <Composition id="tutorial-es" component={Tutorial} width={1920} height={1080} fps={FPS} durationInFrames={tutorialFrames} />
       {Object.keys(shortHooks).map((id) => (

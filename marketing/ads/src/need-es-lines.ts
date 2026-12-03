@@ -3,7 +3,7 @@
 // voice/need-es.ts speaks them into public/voice/<id>/<n>.mp3. `drip` is the line whose sentences
 // pop cards one by one (one item per sentence). Numbers in words for the voice. Amounts on screen
 // and in the lines must agree; Rumi's answers copy the app's Spanish text.
-export const NEED_ES: Record<string, { lines: string[]; drip?: number }> = {
+export const NEED_ES: Record<string, { lines: string[]; drip?: number; voice?: string }> = {
   // "La tarjeta que no baja": $3.200.000 at 1,9 % a month, $120.000 minimum, $60.800 interest.
   // Six months: $720.000 paid, $2.827.494 still owed. At the minimum: 38 months, ~$1.300.000
   // interest (debt-free February 2030). With $50.000 extra ($170.000): 24 months (December 2028),
@@ -65,6 +65,40 @@ export const NEED_ES: Record<string, { lines: string[]; drip?: number }> = {
       'Dime para qué es, cuánto necesitas y para cuándo.',
       'Te digo exactamente cuánto apartar cada mes.',
       'Y lo ves crecer, hasta que llegas.',
+      'Rumi. Gratis en Google Play y en la App Store. Sin conectar tu banco.',
+    ],
+  },
+  // "¿Me alcanza para viajar a la tierra?": pasajes $680.000 + regalos $350.000 + mercado de la
+  // novena $120.000 = $1.150.000; $1.400.000 libres → quedan $250.000 (search.answerAffordRoom).
+  // Male narrator (owner's pick, 2026-11-26).
+  'tierra-es': {
+    voice: 'es-CO-GonzaloNeural',
+    drip: 1,
+    lines: [
+      '¿Me alcanza para viajar a la tierra en diciembre?',
+      'Los pasajes. Los regalos para todos. El mercado de la novena.',
+      'Un millón ciento cincuenta mil pesos. Y el arriendo llega el primero.',
+      'Ir a la casa tiene que sentirse bien. No como una apuesta.',
+      '¡Pregúntame!',
+      'Reviso las cuentas que te faltan del mes. Después del viaje, te quedarían doscientos cincuenta mil.',
+      'Y ponle un tope al viaje. Yo te digo cómo vas.',
+      'Rumi. Gratis en Google Play y en la App Store. Sin conectar tu banco.',
+    ],
+  },
+  // "Mandarle plata a la mamá": arriendo, servicios, mercado y $300.000 para la mamá; $520.000
+  // libres → quedan $220.000 (search.answerAffordRoom); recordatorio con el valor de siempre.
+  'mama-es': {
+    voice: 'es-CO-GonzaloNeural',
+    drip: 1,
+    lines: [
+      'Cada mes le mandas plata a tu mamá. Y cada mes, no sabes si te alcanza.',
+      'El arriendo. Los servicios. El mercado. Y trescientos mil para tu mamá.',
+      'Se la mandas primero, y rezas para que el resto alcance.',
+      'Ayudar a la familia es una promesa. Necesita un plan.',
+      '¡Hagamos un plan!',
+      'Pregúntame antes de mandarla. Cuento las cuentas que vienen, y te digo cuánto te queda.',
+      'Cada mes te lo recuerdo, con lo que sueles mandar.',
+      'Para que la cuides a ella, y te cuides tú.',
       'Rumi. Gratis en Google Play y en la App Store. Sin conectar tu banco.',
     ],
   },
