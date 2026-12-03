@@ -2,7 +2,9 @@
 
 Escrito el 2026-12-03. Por qué estos temas: en español lo que más se ve son los problemas concretos con una cifra (pasar plata 160 vistas, tarjeta 73, tintos 59, viaje 57, Excel 57, voz 56) y los tutoriales no se ven. En inglés no existían "pasar plata", "dictar" ni "Excel", y la serie "¿Me alcanza para…?" del guion 3 (GUIONES_VOZ.md) no se había hecho. Los canales llevaban 7 a 11 días sin videos nuevos.
 
-Archivos en `marketing/ads/out/`. Composiciones en `marketing/ads/src/NeedMore.tsx`, guiones en `need-en-lines.ts` y `need-es-lines.ts`. Voz: edge-tts `en-US-BrianNeural` y `es-CO-GonzaloNeural`.
+Archivos en `marketing/ads/out/`.
+
+**Publicado (2026-12-03):** home-en QsWT0m-bQO0 y tierra-es T6rWyDVOiXM, con comentario fijado. Programados a las 12:00 (hora de Colombia): transfer-en y mama-es (9ZlqmDtJSwc) el 4, family-en el 5, voice-en el 6, sheet-en el 7; su comentario fijado se pone cuando salgan. tierra-es y mama-es están en la lista "Cómo usar Rumi". tierra-es decía "viajar a la tierra" y confundía: se rehízo como "irme de viaje" y se borró la primera subida (ofLl86jxnTk, 20 vistas). Composiciones en `marketing/ads/src/NeedMore.tsx`, guiones en `need-en-lines.ts` y `need-es-lines.ts`. Voz: edge-tts `en-US-BrianNeural` y `es-CO-GonzaloNeural`.
 
 **Ritmo de subida:** uno al día como máximo en cada canal, empezando por los de temporada (Navidad), que se vencen el 25. Orden sugerido:
 
@@ -105,7 +107,7 @@ No bank link. Your money data stays on your phone.
 
 ## rumi-tierra-es.mp4 (~37 s)
 
-**Título:** ¿Me alcanza para viajar a la tierra en diciembre? 🚌 Pregúntale antes de comprar los pasajes
+**Título:** ¿Me alcanza para irme de viaje en diciembre? 🚌 Pregúntale antes de comprar los pasajes
 
 **Descripción:**
 ```
@@ -115,10 +117,10 @@ Pasajes $680.000, regalos $350.000, el mercado de la novena $120.000… y el arr
 
 Sin conectar tu banco. Tus datos se quedan en tu teléfono.
 
-#finanzaspersonales #diciembre #navidad #ahorro #presupuesto
+#finanzaspersonales #diciembre #navidad #viajes #presupuesto
 ```
 
-**Comentario fijado:** `¿Para dónde viajas en diciembre? 🚌 Descarga Rumi gratis: https://sotico91.github.io/RumiApp/descargar.html`
+**Comentario fijado:** `¿Para dónde te vas de viaje en diciembre? 🚌 Descarga Rumi gratis: https://sotico91.github.io/RumiApp/descargar.html`
 
 ## rumi-mama-es.mp4 (~41 s)
 

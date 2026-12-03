@@ -501,7 +501,7 @@ export function FamilyEn() {
 }
 export const familyEnFrames = timeline('family-en', 4).frames;
 
-/* ---------- "¿Me alcanza para viajar a la tierra?" (tierra-es) ---------- */
+/* ---------- "¿Me alcanza para irme de viaje?" (tierra-es) ---------- */
 
 const VIAJE: Item[] = [
   { icon: '🚌', name: 'Pasajes', amount: 680000 },
@@ -528,10 +528,10 @@ export function TierraEs() {
       id={id}
       rumiAt={4}
       scenes={[
-        <Hook icon="🚌" a="¿Me alcanza para viajar" b="a la tierra en diciembre? 🎄" bAt={0.7} />,
-        <Pile id={id} kicker="Ir a la casa" items={VIAJE} money={cop} />,
-        <BigCount kicker="El viaje" to={1150000} at={[0.3, 2]} under="Arriendo: 1.º de enero 🏠" underAt={2.6} bg={dark} tone="#FF6B4A" />,
-        <Truth a="Ir a la casa tiene que sentirse bien." b="No como una apuesta." />,
+        <Hook icon="🚌" a="¿Me alcanza para" b="irme de viaje en diciembre? 🎄" bAt={0.7} />,
+        <Pile id={id} kicker="El viaje" items={VIAJE} money={cop} />,
+        <BigCount kicker="Todo el viaje" to={1150000} at={[0.3, 2]} under="Arriendo: 1.º de enero 🏠" underAt={2.6} bg={dark} tone="#FF6B4A" />,
+        <Truth a="Un viaje tiene que sentirse bien." b="No como una apuesta." />,
         <RumiEnters voice={`voice/${id}/5.mp3`} text={['¡Pregúntame!', '👋']} />,
         <Chat
           q="¿Me alcanza para 1.150.000?"

@@ -68,17 +68,17 @@ export const NEED_ES: Record<string, { lines: string[]; drip?: number; voice?: s
       'Rumi. Gratis en Google Play y en la App Store. Sin conectar tu banco.',
     ],
   },
-  // "¿Me alcanza para viajar a la tierra?": pasajes $680.000 + regalos $350.000 + mercado de la
+  // "¿Me alcanza para irme de viaje?": pasajes $680.000 + regalos $350.000 + mercado de la
   // novena $120.000 = $1.150.000; $1.400.000 libres → quedan $250.000 (search.answerAffordRoom).
   // Male narrator (owner's pick, 2026-11-26).
   'tierra-es': {
     voice: 'es-CO-GonzaloNeural',
     drip: 1,
     lines: [
-      '¿Me alcanza para viajar a la tierra en diciembre?',
+      '¿Me alcanza para irme de viaje en diciembre?',
       'Los pasajes. Los regalos para todos. El mercado de la novena.',
       'Un millón ciento cincuenta mil pesos. Y el arriendo llega el primero.',
-      'Ir a la casa tiene que sentirse bien. No como una apuesta.',
+      'Un viaje tiene que sentirse bien. No como una apuesta.',
       '¡Pregúntame!',
       'Reviso las cuentas que te faltan del mes. Después del viaje, te quedarían doscientos cincuenta mil.',
       'Y ponle un tope al viaje. Yo te digo cómo vas.',
