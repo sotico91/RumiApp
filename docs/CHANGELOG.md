@@ -12,6 +12,7 @@ El detalle de cada cambio está en `git log`.
 
 ## 2026-12-07
 
+- **Versión 1.21.0, arrastrar entre pestañas:** como la barra de Apple, además de tocar una pestaña se puede deslizar el dedo por la barra. La píldora de la pestaña activa sigue al dedo como una gota (se agranda y se vuelve un lente blanco), la pestaña bajo el dedo se resalta con un toquecito háptico al cruzarla, y al soltar se abre. Un toque normal sigue funcionando igual. Hecho en `RumiTabBar` con `PanResponder` + Reanimated: un deslizamiento lateral de más de 8 px le quita el gesto al botón de la pestaña. Funciona igual en iOS y Android.
 - **Versión 1.20.0, barra de pestañas flotante:** la barra de abajo deja de estar pegada al borde y pasa a ser una píldora flotante con esquinas redondeadas, margen a los lados y sombra suave. El contenido pasa por detrás: en iOS 26+ con el vidrio nativo de Apple (`GlassView` de `expo-glass-effect`, tinte crema), en iOS anterior con `BlurView`, y en Android con un fondo blanco al 94% sin desenfoque (el blur de Android es lento). `BrandScreen` deja espacio al final de cada pestaña para que nada quede tapado, y el + de Inicio se sube sobre la barra (`tabBarHeight`). El recorrido `dictate` toca el + por su `testID` en vez de coordenadas.
 
 ## 2026-12-02
