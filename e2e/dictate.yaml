@@ -13,7 +13,7 @@ appId: com.sotico91.rumi
     visible: "Inicio"
     timeout: 10000
 - tapOn:
-    point: "88%,83%"
+    id: "add-fab"
 - assertVisible: "Díctaselo a Rumi.*"
 - tapOn:
     id: "dictate-bar"

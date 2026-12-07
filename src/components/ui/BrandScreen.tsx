@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { KeyboardSafeScroll } from '@/src/components/KeyboardSafe';
+import { tabBarHeight } from '@/src/components/RumiTabBar';
 import { HeaderSnow } from '@/src/components/ui/HeaderSnow';
 import { colors, radius, scale, space } from '@/src/theme';
 
@@ -39,7 +40,8 @@ export function BrandScreen({
     <View style={styles.root}>
       <KeyboardSafeScroll
         style={styles.screen}
-        contentContainerStyle={{ paddingBottom: bottomSpace }}
+        // The floating tab bar sits over the scroll: keep the last block clear of it.
+        contentContainerStyle={{ paddingBottom: bottomSpace + tabBarHeight(insets.bottom) }}
         scrollEventThrottle={16}
         onScroll={(e) => {
           const next = e.nativeEvent.contentOffset.y > space.xs;

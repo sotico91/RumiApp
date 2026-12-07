@@ -10,6 +10,10 @@ El detalle de cada cambio está en `git log`.
 - **Comentarios de código en inglés:** todos los comentarios del código van en inglés.
   Los textos que ve el usuario van en `src/i18n/translations.ts` (es/en).
 
+## 2026-12-07
+
+- **Versión 1.20.0, barra de pestañas flotante:** la barra de abajo deja de estar pegada al borde y pasa a ser una píldora flotante con esquinas redondeadas, margen a los lados y sombra suave. El contenido pasa por detrás: en iOS 26+ con el vidrio nativo de Apple (`GlassView` de `expo-glass-effect`, tinte crema), en iOS anterior con `BlurView`, y en Android con un fondo blanco al 94% sin desenfoque (el blur de Android es lento). `BrandScreen` deja espacio al final de cada pestaña para que nada quede tapado, y el + de Inicio se sube sobre la barra (`tabBarHeight`). El recorrido `dictate` toca el + por su `testID` en vez de coordenadas.
+
 ## 2026-12-02
 
 - **Versión 1.19.6, gasto a una tarjeta de crédito:** dictar "gasto de 50 mil a la tarjeta de crédito Rappi" abría los pasos de Deuda (como si fuera un pago a la tarjeta) y pedía de dónde salía la plata. Ahora, con una palabra de gasto ("gasté", "gasto", "compré", "cargué"), "a la tarjeta" / "al crédito" significa cargarlo a la tarjeta: queda como gasto con esa tarjeta como origen. Las tarjetas se reconocen por su nombre ("con la tarjeta Rappi", "con Rappi"), y "la tarjeta de crédito" sin cuenta de crédito apunta a la tarjeta registrada, no al banco. "Pagué la tarjeta Rappi" o "aboné a la tarjeta" siguen siendo pagos de deuda.

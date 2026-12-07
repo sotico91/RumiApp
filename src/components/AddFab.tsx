@@ -1,8 +1,10 @@
 import { router } from 'expo-router';
 import { Pressable, StyleSheet } from 'react-native';
 import Animated, { ZoomIn } from 'react-native-reanimated';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppSymbol } from '@/src/components/AppSymbol';
+import { tabBarHeight } from '@/src/components/RumiTabBar';
 import { useKeyboardVisible } from '@/src/hooks/useKeyboardVisible';
 import { useLanguage } from '@/src/i18n/LanguageContext';
 import { colors, radius, shadow, space } from '@/src/theme';
@@ -16,11 +18,15 @@ export const ADD_FAB_OFFSET = space.lg;
 export function AddFab() {
   const { t } = useLanguage();
   const keyboardVisible = useKeyboardVisible();
+  const insets = useSafeAreaInsets();
 
   if (keyboardVisible) return null;
 
   return (
-    <Animated.View entering={ZoomIn.springify()} style={styles.wrap}>
+    // The tab bar floats over the screen, so the + sits above it.
+    <Animated.View
+      entering={ZoomIn.springify()}
+      style={[styles.wrap, { bottom: tabBarHeight(insets.bottom) + ADD_FAB_OFFSET }]}>
       <Pressable
         onPress={() => {
           tapFeedback();
@@ -47,7 +53,6 @@ const styles = StyleSheet.create({
   wrap: {
     position: 'absolute',
     right: ADD_FAB_OFFSET,
-    bottom: ADD_FAB_OFFSET,
   },
   fab: {
     width: ADD_FAB_SIZE,
