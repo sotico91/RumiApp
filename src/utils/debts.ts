@@ -35,6 +35,24 @@ export function closedDebts<T extends Pick<Debt, 'closedAt'>>(list: T[]): T[] {
   return list.filter((d) => Boolean(d.closedAt));
 }
 
+/** How long a settled debt stays listed in Activity. */
+export const SETTLED_VISIBLE_MONTHS = 2;
+
+/** Debts closed within the last SETTLED_VISIBLE_MONTHS months, newest first. */
+export function recentlyClosedDebts<T extends Pick<Debt, 'closedAt'>>(
+  list: T[],
+  now: Date = new Date()
+): T[] {
+  const cutoff = new Date(now);
+  cutoff.setMonth(cutoff.getMonth() - SETTLED_VISIBLE_MONTHS);
+  return closedDebts(list)
+    .filter((d) => {
+      const at = new Date(d.closedAt as string);
+      return Number.isNaN(at.getTime()) || at >= cutoff;
+    })
+    .sort((a, b) => (b.closedAt ?? '').localeCompare(a.closedAt ?? ''));
+}
+
 /** Amount to suggest when logging a payment: cuota, or remaining if this is the last one. */
 export function suggestedDebtPayAmount(debt: Pick<Debt, 'balance' | 'installment'>): number {
   const remaining = Math.max(0, debt.balance || 0);

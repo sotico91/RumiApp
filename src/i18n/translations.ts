@@ -260,7 +260,7 @@ export const translations = {
     'history.settledOn': 'Settled {date}',
     'history.settledPaid': 'Paid in total {amount}',
     'history.settledHint':
-      'A fixed loan you pay off leaves Wealth and stays here, along with every transaction. Cards, credicheque and cupos stay in Wealth at 0 so you can use them again.',
+      'A fixed loan you pay off leaves Wealth and stays here for two months; its transactions stay in your history. Cards, credicheque and cupos stay in Wealth at 0 so you can use them again.',
 
     'insights.title': 'Insights',
     'insights.subtitle': 'What is happening with your money',
@@ -1873,7 +1873,7 @@ export const translations = {
     'history.settledOn': 'Saldada el {date}',
     'history.settledPaid': 'Pagaste en total {amount}',
     'history.settledHint':
-      'Un crédito de cuota fija que terminas de pagar sale de Patrimonio y queda aquí, junto a cada movimiento. Tarjetas, credicheque y cupos siguen en Patrimonio en 0 para volver a usarlos.',
+      'Un crédito de cuota fija que terminas de pagar sale de Patrimonio y queda aquí dos meses; sus movimientos siguen en tu historial. Tarjetas, credicheque y cupos siguen en Patrimonio en 0 para volver a usarlos.',
 
     'insights.title': 'Análisis',
     'insights.subtitle': 'qué está pasando con tu dinero',

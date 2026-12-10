@@ -10,6 +10,10 @@ El detalle de cada cambio está en `git log`.
 - **Comentarios de código en inglés:** todos los comentarios del código van en inglés.
   Los textos que ve el usuario van en `src/i18n/translations.ts` (es/en).
 
+## 2026-12-10
+
+- **Versión 1.21.1, cuentas saldadas recientes:** en Actividad, la sección "Cuentas saldadas" solo muestra las que se saldaron en los últimos dos meses (`recentlyClosedDebts`, `SETTLED_VISIBLE_MONTHS`). Las más viejas dejan de listarse, pero sus movimientos siguen en el historial.
+
 ## 2026-12-07
 
 - **Versión 1.21.0, arrastrar entre pestañas:** como la barra de Apple, además de tocar una pestaña se puede deslizar el dedo por la barra. La píldora de la pestaña activa sigue al dedo como una gota (se agranda y se vuelve un lente blanco), la pestaña bajo el dedo se resalta con un toquecito háptico al cruzarla, y al soltar se abre. Un toque normal sigue funcionando igual. Hecho en `RumiTabBar` con `PanResponder` + Reanimated: un deslizamiento lateral de más de 8 px le quita el gesto al botón de la pestaña. Funciona igual en iOS y Android.

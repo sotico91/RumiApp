@@ -25,7 +25,7 @@ import { palette, radii } from '@/src/theme/colors';
 import type { Transaction } from '@/src/types/finance';
 import { isPocketMove } from '@/src/types/finance';
 import { categoryLabel } from '@/src/utils/categoryLabel';
-import { closedDebts } from '@/src/utils/debts';
+import { recentlyClosedDebts } from '@/src/utils/debts';
 import {
   budgetMonthOf,
   calendarMonthRange,
@@ -74,11 +74,7 @@ export default function HistorialScreen() {
     return () => clearTimeout(id);
   }, []);
 
-  const settled = useMemo(
-    () =>
-      closedDebts(debts).sort((a, b) => (b.closedAt ?? '').localeCompare(a.closedAt ?? '')),
-    [debts]
-  );
+  const settled = useMemo(() => recentlyClosedDebts(debts), [debts]);
 
   const currentMonth = budgetMonthOf(now);
   const isCurrentMonth =
