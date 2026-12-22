@@ -10,6 +10,10 @@ El detalle de cada cambio está en `git log`.
 - **Comentarios de código en inglés:** todos los comentarios del código van en inglés.
   Los textos que ve el usuario van en `src/i18n/translations.ts` (es/en).
 
+## 2026-12-22
+
+- **Versión 1.22.0, registrar desde notificaciones del banco (Pro, Android):** con el permiso de acceso a notificaciones, un servicio nativo (`modules/rumi-bank-notifications`, `RumiNotificationListener`) guarda en el teléfono las notificaciones que parecen un pago o un ingreso (monto + palabra de movimiento; se ignoran WhatsApp, Telegram y redes). Al abrir Rumi, `src/utils/bankCapture.ts` las lee (monto en formato colombiano o gringo, comercio, banco, tarjeta de crédito; descarta códigos, rechazos, ofertas y saldos), junta las repetidas (push y SMS del mismo pago) y las muestra en Inicio en "De tus notificaciones": Registrar (gasto con la categoría que sugiere Rumi y la cuenta del banco por nombre), Revisar (abre Agregar lleno, `captured`) o descartar. Si el movimiento ya se anotó a mano (mismo monto y tipo en ±36 h), sale de la lista. Se activa en Ajustes con una explicación antes de pedir el permiso; es Pro (`bankCapture`). Política de privacidad actualizada.
+
 ## 2026-12-10
 
 - **Versión 1.21.1, cuentas saldadas recientes:** en Actividad, la sección "Cuentas saldadas" solo muestra las que se saldaron en los últimos dos meses (`recentlyClosedDebts`, `SETTLED_VISIBLE_MONTHS`). Las más viejas dejan de listarse, pero sus movimientos siguen en el historial.

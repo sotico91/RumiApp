@@ -15,6 +15,7 @@ Pro is a monthly or annual subscription sold through Google Play and the App Sto
 | Excel export (1.8.0): one `.xlsx` per year, a "Resumen" sheet with the 12 months side by side and one sheet per month (date, type, category, description, account, amount, month totals); asks which year when there is more than one | — | Yes |
 | Movements CSV export | — | Yes |
 | Backup export (JSON file to keep or move to another phone) | — | Yes |
+| Log from bank notifications (1.22.0, Android only): payments and deposits that bank, wallet, SMS or Google Wallet notifications announce wait on Home to be registered with one tap | — | Yes |
 | New Phase 2 features (category trend, recurring spends logged for you) | — | Yes |
 
 The limits only stop adding a new limit, reminder or question; what was already set up keeps working. Logging, Home, Activity, accounts and app lock stay free.

@@ -37,7 +37,20 @@ export default function AgregarScreen() {
     debtId?: string;
     /** intent=move: the pocket to move money into (a savings goal's "Aportar"). */
     toAccountId?: string;
+    /** A movement read from a bank notification (JSON DictatedMovement), to review. */
+    captured?: string;
   }>();
+  // From the bank notifications card: fills the form like a dictated sentence.
+  const [captured] = useState<{ id: number; movement: DictatedMovement } | undefined>(() => {
+    if (typeof params.captured !== 'string') return undefined;
+    try {
+      const movement = JSON.parse(params.captured) as DictatedMovement;
+      if (movement.type !== 'expense' && movement.type !== 'income') return undefined;
+      return { id: Date.now(), movement };
+    } catch {
+      return undefined;
+    }
+  });
   const prefilledCategoryId =
     typeof params.categoryId === 'string' ? params.categoryId : undefined;
   const prefilledAmount =
@@ -77,16 +90,34 @@ export default function AgregarScreen() {
   // The guided steps only open with something to do (income, move, debt, a card spend);
   // the advanced form only for links that bring a category (reminders, one-tap habits).
   const [mode, setMode] = useState<'quick' | 'friendly' | 'advanced'>(() =>
-    params.mode === 'advanced' || prefilledCategoryId ? 'advanced' : payIntent ? 'friendly' : 'quick'
+    captured
+      ? captured.movement.type === 'expense'
+        ? 'quick'
+        : 'friendly'
+      : params.mode === 'advanced' || prefilledCategoryId
+        ? 'advanced'
+        : payIntent
+          ? 'friendly'
+          : 'quick'
   );
-  const [guidedIntent, setGuidedIntent] = useState<FriendlyIntent | undefined>(undefined);
+  const [guidedIntent, setGuidedIntent] = useState<FriendlyIntent | undefined>(() =>
+    captured?.movement.type === 'income' ? 'earn' : undefined
+  );
   // Amount typed in the quick form travels to the guided flow.
-  const [guidedAmount, setGuidedAmount] = useState<string | undefined>(undefined);
+  const [guidedAmount, setGuidedAmount] = useState<string | undefined>(() =>
+    captured?.movement.type === 'income' && captured.movement.amount
+      ? String(captured.movement.amount)
+      : undefined
+  );
 
   // Dictation at the top serves every kind: a spend fills the quick form,
   // anything else opens its guided steps with what was said.
-  const [dictatedSpend, setDictatedSpend] = useState<{ id: number; movement: DictatedMovement }>();
-  const [guidedDictation, setGuidedDictation] = useState<{ id: number; movement: DictatedMovement }>();
+  const [dictatedSpend, setDictatedSpend] = useState<{ id: number; movement: DictatedMovement } | undefined>(
+    () => (captured?.movement.type === 'expense' ? captured : undefined)
+  );
+  const [guidedDictation, setGuidedDictation] = useState<{ id: number; movement: DictatedMovement } | undefined>(
+    () => (captured?.movement.type === 'income' ? captured : undefined)
+  );
   const [heard, setHeard] = useState<{ text: string; noAmount: boolean } | null>(null);
   const liveDebts = useMemo(() => openDebts(debts), [debts]);
   const dictationDebts = useMemo(

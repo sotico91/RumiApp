@@ -30,6 +30,7 @@ import { StorageNotice } from '@/src/components/StorageNotice';
 import { StoreUpdatePrompt } from '@/src/components/StoreUpdatePrompt';
 import { HowToGuideProvider } from '@/src/hooks/useHowToGuide';
 import { AmountPrivacyProvider } from '@/src/hooks/useAmountPrivacy';
+import { BankCaptureProvider } from '@/src/hooks/useBankCapture';
 import { ExpensesProvider } from '@/src/hooks/useExpenses';
 import { ProProvider } from '@/src/hooks/usePro';
 import { SettingsProvider } from '@/src/hooks/useSettings';
@@ -90,6 +91,7 @@ export default function RootLayout() {
           <AmountPrivacyProvider>
             <ExpensesProvider>
               <SaveToastProvider>
+               <BankCaptureProvider>
                 <ModalHost>
                   <HowToGuideProvider>
                     <StatusBar style="light" />
@@ -108,6 +110,7 @@ export default function RootLayout() {
                     <AppAlertHost />
                   </HowToGuideProvider>
                 </ModalHost>
+               </BankCaptureProvider>
               </SaveToastProvider>
             </ExpensesProvider>
           </AmountPrivacyProvider>

@@ -79,8 +79,8 @@ Pasos en `STORE_CHECKLIST.md`. Al empezar la fase, anotar aquí cuáles ya está
 - [ ] **Sincronizar dispositivos y hogar:** hoy cada teléfono tiene sus propios datos.
   - Hace falta un servidor (cuentas, sincronización, conflictos). La base existe: cada movimiento guarda quién lo registró (`registeredById`).
   - **Decidir pronto** si se usará en pareja: cambia cómo se guardan los datos.
-- [ ] **Captura desde notificaciones del banco (solo Android):** leer "Bancolombia le informa compra por $45.000 en Éxito" y proponer el gasto ya categorizado.
-  Requiere un permiso sensible y cuidado con la privacidad; en iPhone no es posible.
+- [x] **Captura desde notificaciones del banco (solo Android, Pro, 1.22.0):** leer "Bancolombia le informa compra por $45.000 en Éxito" y proponer el gasto ya categorizado en Inicio (Registrar / Revisar / descartar). Siguiente: ajustar el lector con notificaciones reales de testers.
+- [ ] **iPhone desde Atajos:** acción "Registrar movimiento" (App Intents) para las automatizaciones de Atajos "Transacción" (Apple Pay) y "Mensaje" (SMS del banco), con guía paso a paso.
 - [ ] **Foto del recibo:** adjuntarla al gasto y, más adelante, leer el monto de la foto.
 
 ## Hecho

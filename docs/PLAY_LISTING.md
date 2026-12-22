@@ -114,6 +114,7 @@ Textos y respuestas para crear Rumi en Play Console y abrir la prueba cerrada. P
   - Cifrado en tránsito: Sí. Cuentas: la app no crea cuentas.
   - Eliminación: Sí, con enlace https://sotico91.github.io/RumiApp/privacy-policy.html#borrar-datos (pasos en el punto 8 de la política, plazo 30 días): se pide por correo (Ajustes → Reportar un error) y se borra el cliente en RevenueCat. Los datos del teléfono: "Borrar todos los datos" en Ajustes, o desinstalar.
   - Micrófono: el audio no se graba ni se guarda; cuando el teléfono no tiene el idioma instalado, el reconocedor de voz del sistema (Google) lo pasa a texto. No se declara recopilación de audio.
+  - Acceso a notificaciones (1.22.0, Rumi Pro): las notificaciones se leen y procesan solo en el teléfono; nada se envía fuera. Según Play, lo que se procesa solo en el dispositivo no cuenta como recopilado, así que no cambia la declaración. Divulgación destacada dentro de la app antes de pedir el permiso (Ajustes → Registrar desde notificaciones del banco).
 - **Alarmas exactas (`SCHEDULE_EXACT_ALARM`):** si lo pide, "Recordatorios que el usuario programa para pagar recibos y cuotas a una hora exacta".
 
 ## Prueba cerrada

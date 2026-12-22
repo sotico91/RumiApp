@@ -45,6 +45,8 @@ import {
 
 const APP_VERSION = Constants.expoConfig?.version ?? '';
 import { yearsWithMovements } from '@/src/utils/excelExport';
+import { hasNotificationAccess } from '@/modules/rumi-bank-notifications';
+import { useBankCapture } from '@/src/hooks/useBankCapture';
 
 /**
  * The avatar in Home's header. Opens Settings: profile, preferences, your
@@ -62,6 +64,7 @@ export function ProfileMenuButton() {
     updateNotifyOnExpense,
   } = useSettings();
   const pro = usePro();
+  const capture = useBankCapture();
   const {
     transactions,
     accounts,
@@ -282,6 +285,26 @@ export function ProfileMenuButton() {
     if (!ok) appAlert(t('notify.permissionTitle'), t('notify.permissionBody'));
   }
 
+  /** Rumi Pro, Android: explain what is read before sending the person to Android's switch. */
+  function toggleBankCapture() {
+    if (capture.on) {
+      capture.setOn(false);
+      return;
+    }
+    setMenuOpen(false);
+    if (!pro.allow('bankCapture')) return;
+    appAlert(t('capture.disclosureTitle'), t('capture.disclosureBody'), [
+      { text: t('capture.notNow'), style: 'cancel' },
+      {
+        text: t('capture.continue'),
+        onPress: () => {
+          capture.setOn(true);
+          if (!hasNotificationAccess()) capture.openAccess();
+        },
+      },
+    ]);
+  }
+
   function switchLanguage() {
     setLanguage(language === 'es' ? 'en' : 'es');
   }
@@ -411,6 +434,21 @@ export function ProfileMenuButton() {
                   toggle={settings.notifyOnExpense}
                   onPress={() => void toggleNotifyOnExpense()}
                 />
+                {capture.supported ? (
+                  <SettingsRow
+                    icon="bell-badge-outline"
+                    label={t('capture.settingsRow')}
+                    hint={
+                      !pro.isPro
+                        ? t('capture.settingsHintPro')
+                        : capture.on && !capture.access
+                          ? t('capture.settingsHintNoAccess')
+                          : t('capture.settingsHint')
+                    }
+                    toggle={capture.on && pro.isPro}
+                    onPress={toggleBankCapture}
+                  />
+                ) : null}
                 <SettingsRow
                   icon="calendar-start"
                   label={t('settings.monthStart')}

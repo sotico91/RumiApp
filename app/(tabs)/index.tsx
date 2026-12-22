@@ -8,6 +8,7 @@ import { ADD_FAB_OFFSET, ADD_FAB_SIZE, AddFab } from '@/src/components/AddFab';
 import { AmountPrivacyToggle } from '@/src/components/AmountPrivacyToggle';
 import { AppModal } from '@/src/components/AppModal';
 import { AntSpendTipCard } from '@/src/components/AntSpendTipCard';
+import { BankCaptureCard } from '@/src/components/BankCaptureCard';
 import { CollapsibleSection } from '@/src/components/CollapsibleSection';
 import { ConceptGlanceSheet } from '@/src/components/ConceptGlanceSheet';
 import { HabitPilotCard } from '@/src/components/HabitPilotCard';
@@ -322,6 +323,8 @@ export default function HomeScreen() {
       </View>
 
       <QuickAddBar />
+
+      <BankCaptureCard />
 
       {/* Only shown when something is over its limit: it needs action, so it starts open. */}
       {alerts.length > 0 ? (

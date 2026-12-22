@@ -61,6 +61,11 @@ export default function PrivacyPolicyScreen() {
               Rumi no graba ni guarda el audio. Si el teléfono tiene el idioma instalado, el
               reconocimiento se hace en el dispositivo; si no, el sistema (Apple o Google) pasa
               la voz a texto con su propio servicio y Rumi solo recibe el texto.{'\n'}
+              • Acceso a notificaciones (Android, Rumi Pro) — solo si activas "Registrar desde
+              notificaciones del banco". Rumi lee las notificaciones del teléfono para encontrar
+              pagos e ingresos de tu banco o billetera, guarda en el teléfono solo las que parecen
+              un movimiento (monto, comercio, fecha) y no registra nada hasta que lo confirmas.
+              Nunca salen del teléfono. Lo apagas en Ajustes de Rumi o en los ajustes de Android.{'\n'}
               {'\n'}
               La App no solicita cámara, contactos ni ubicación.
             </Text>
@@ -147,6 +152,11 @@ export default function PrivacyPolicyScreen() {
               Rumi does not record or store the audio. If the phone has the language installed,
               recognition runs on the device; otherwise the system (Apple or Google) turns the
               speech into text with its own service and Rumi only receives the text.{'\n'}
+              • Notification access (Android, Rumi Pro) — only if you turn on "Log from bank
+              notifications". Rumi reads the phone's notifications to find payments and deposits
+              from your bank or wallet, keeps on the phone only the ones that look like a movement
+              (amount, store, date) and logs nothing until you confirm it. They never leave the
+              phone. Turn it off in Rumi's settings or in Android's settings.{'\n'}
               {'\n'}
               The App does not request camera, contacts or location access.
             </Text>

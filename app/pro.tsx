@@ -24,6 +24,7 @@ const REASON: Record<ProFeature, TranslationKey> = {
   afford: 'pro.reasonAfford',
   advisor: 'pro.reasonAdvisor',
   export: 'pro.reasonExport',
+  bankCapture: 'pro.reasonBankCapture',
 };
 
 const BENEFITS: { icon: keyof typeof MaterialCommunityIcons.glyphMap; key: TranslationKey }[] = [
@@ -35,6 +36,9 @@ const BENEFITS: { icon: keyof typeof MaterialCommunityIcons.glyphMap; key: Trans
   { icon: 'scale-balance', key: 'pro.benefitAfford' },
   { icon: 'calendar-clock', key: 'pro.benefitAdvisor' },
   { icon: 'microsoft-excel', key: 'pro.benefitExport' },
+  ...(Platform.OS === 'android'
+    ? [{ icon: 'bell-badge-outline' as const, key: 'pro.benefitBankCapture' as TranslationKey }]
+    : []),
   { icon: 'star-four-points-outline', key: 'pro.benefitNew' },
 ];
 

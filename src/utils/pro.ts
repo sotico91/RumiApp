@@ -26,7 +26,11 @@ export const FOUNDER_DAYS = 90;
 /** RevenueCat entitlement that unlocks Pro. */
 export const PRO_ENTITLEMENT = 'pro';
 
-/** `debtPlan`, `afford`, `advisor` (how much to save, bills to come) and `export` (Excel, CSV, JSON backup) are Pro only. */
+/**
+ * `debtPlan`, `afford`, `advisor` (how much to save, bills to come), `export`
+ * (Excel, CSV, JSON backup) and `bankCapture` (movements from bank
+ * notifications, Android) are Pro only.
+ */
 export type ProFeature =
   | 'ask'
   | 'budgets'
@@ -35,7 +39,8 @@ export type ProFeature =
   | 'debtPlan'
   | 'afford'
   | 'advisor'
-  | 'export';
+  | 'export'
+  | 'bankCapture';
 
 /** What is saved on the phone about Pro. */
 export type ProState = {
@@ -152,6 +157,7 @@ export function freeAllows(feature: ProFeature, existing: number): boolean {
   if (feature === 'reminders') return existing < FREE_REMINDERS;
   if (feature === 'goals') return existing < FREE_GOALS;
   if (feature === 'debtPlan' || feature === 'afford' || feature === 'advisor' || feature === 'export') return false;
+  if (feature === 'bankCapture') return false;
   return existing < FREE_ASKS_PER_MONTH;
 }
 
