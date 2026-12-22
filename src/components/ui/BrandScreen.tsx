@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { KeyboardSafeScroll } from '@/src/components/KeyboardSafe';
 import { tabBarHeight } from '@/src/components/RumiTabBar';
-import { HeaderSnow } from '@/src/components/ui/HeaderSnow';
+import { HeaderSnow, useSnowTouch } from '@/src/components/ui/HeaderSnow';
 import { colors, radius, scale, space } from '@/src/theme';
 
 type Props = {
@@ -35,6 +35,7 @@ export function BrandScreen({
   const insets = useSafeAreaInsets();
   // The petrol status band only shows once the header has scrolled under it.
   const [scrolled, setScrolled] = useState(false);
+  const snowTouch = useSnowTouch();
 
   return (
     <View style={styles.root}>
@@ -53,14 +54,19 @@ export function BrandScreen({
         <View>
           {/* Pulling down past the top (iOS bounce) shows petrol, not cream. */}
           <View style={styles.overscroll} />
-          <View style={[styles.header, { paddingTop: insets.top + space.xs }]}>
+          <View
+            ref={snowTouch.ref}
+            // Only listens: touching the header blows the snow, taps still reach buttons.
+            onTouchStart={snowTouch.onTouchStart}
+            onTouchMove={snowTouch.onTouchMove}
+            style={[styles.header, { paddingTop: insets.top + space.xs }]}>
             <LinearGradient
               colors={[scale.petrol[700], scale.petrol[600]]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={StyleSheet.absoluteFill}
             />
-            <HeaderSnow />
+            <HeaderSnow touch={snowTouch} />
             {header}
           </View>
         </View>
